@@ -151,4 +151,47 @@ const stats = [
   font-size: 13px;
   color: var(--ink-faint);
 }
+
+/* 桌機：依 .app-main 可視高度（cqh）與寬度（cqw）放大，讓區塊撐滿整個畫面 */
+@media (min-width: 769px) {
+  .about {
+    padding: clamp(24px, 8cqh, 120px) 0;
+  }
+
+  .about__content {
+    /* 大螢幕時放寬內容寬度，減少左右留白 */
+    max-width: max(var(--container), min(84cqw, 1760px));
+  }
+
+  .about__kicker {
+    font-size: clamp(11.5px, 1.6cqh, 15px);
+    margin-bottom: clamp(14px, 3.4cqh, 36px);
+  }
+
+  .about__title {
+    font-size: clamp(30px, min(7cqh, 4cqw), 68px);
+    margin-bottom: clamp(16px, 3.6cqh, 40px);
+  }
+
+  .about__desc {
+    font-size: clamp(16px, min(2.6cqh, 1.4cqw), 23px);
+    margin-bottom: clamp(24px, 6cqh, 64px);
+  }
+
+  .about__stats {
+    gap: clamp(28px, 5cqw, 96px);
+  }
+
+  .about__stats li {
+    gap: clamp(6px, 1.2cqh, 14px);
+  }
+
+  .about__stat-value {
+    font-size: clamp(26px, min(6.4cqh, 3.4cqw), 60px);
+  }
+
+  .about__stat-label {
+    font-size: clamp(13px, 1.9cqh, 18px);
+  }
+}
 </style>

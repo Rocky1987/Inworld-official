@@ -103,7 +103,7 @@ const handleSubmit = () => {
             </label>
 
             <div class="contact-form__footer">
-              <p class="contact-form__note">諮詢免費，依工作報價。我們不會把你的資料給第三方。</p>
+              <p class="contact-form__note">諮詢免費，依工時報價。我們不會把你的資料給第三方。</p>
               <button class="btn btn--gold" type="submit">
                 送出
                 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>

@@ -82,6 +82,8 @@ body {
   scroll-snap-type: y mandatory;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  /* 讓首頁各區塊能用 cqh / cqw 依可視區域大小縮放字級與間距 */
+  container-type: size;
 }
 
 .app-main::-webkit-scrollbar {
@@ -101,6 +103,7 @@ body {
   .app-main {
     overflow-y: visible;
     scroll-snap-type: none;
+    container-type: normal;
   }
 
   .app-main > * {
@@ -569,6 +572,12 @@ button {
   }
 
   .nav__actions .btn--ghost {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) and (min-width: 901px) {
+  .site-header .brand__tag {
     display: none;
   }
 }
@@ -1271,6 +1280,61 @@ button {
 
   .hero__ctas .btn {
     justify-content: center;
+  }
+}
+
+/* 桌機：Hero 依 .app-main 可視高度（cqh）與寬度（cqw）縮放，矮螢幕不會把按鈕擠出畫面，大螢幕則放大撐滿 */
+@media (min-width: 769px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    padding-block: clamp(16px, 5cqh, 96px);
+  }
+
+  .hero__grid {
+    width: 100%;
+    max-width: max(var(--container), min(84cqw, 1760px));
+  }
+
+  .kicker {
+    font-size: clamp(11.5px, 1.6cqh, 15px);
+    margin-bottom: clamp(14px, 3.4cqh, 36px);
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, min(9.6cqh, 4.6cqw), 88px);
+    margin-bottom: clamp(14px, 3cqh, 36px);
+  }
+
+  .hero__desc {
+    font-size: clamp(16px, min(2.7cqh, 1.4cqw), 24px);
+    margin-bottom: clamp(18px, 4.4cqh, 52px);
+  }
+
+  .hero__ctas {
+    margin-bottom: clamp(16px, 5cqh, 64px);
+  }
+
+  .hero__ctas .btn {
+    font-size: clamp(14.5px, 2.1cqh, 19px);
+    padding: 0.85em 1.6em;
+  }
+
+  .hero__scroll {
+    font-size: clamp(11px, 1.5cqh, 14px);
+  }
+}
+
+@media (min-width: 1081px) {
+  /* 視覺圖以可視高度決定大小，維持正方形 */
+  .hero__visual--pure {
+    width: min(100%, max(320px, 82cqh));
+    max-height: none;
+  }
+
+  .hero__pure-img {
+    width: 82%;
+    max-width: none;
   }
 }
 
