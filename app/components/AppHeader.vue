@@ -27,7 +27,8 @@ const navItems: NavItem[] = [
     href: '/#cases',
     children: [
       { label: '地理管理資訊系統', href: '/cases/gis' },
-      { label: '工程管理資訊系統', href: '/cases/engineering' }   
+      { label: '工程管理資訊系統', href: '/cases/engineering' },
+      { label: '工地巡檢與報表自動化', href: '/cases/site-inspection' }
     ]
   },
   // {

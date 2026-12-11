@@ -130,6 +130,21 @@ onUnmounted(() => {
               </ul>
             </div>
 
+            <div v-if="section.compare" class="case__compare">
+              <div class="case__compare-col case__compare-col--before">
+                <p class="case__compare-title">{{ section.compare.beforeTitle }}</p>
+                <ul>
+                  <li v-for="item in section.compare.before" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+              <div class="case__compare-col case__compare-col--after">
+                <p class="case__compare-title">{{ section.compare.afterTitle }}</p>
+                <ul>
+                  <li v-for="item in section.compare.after" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+            </div>
+
             <ul v-if="section.stats" class="case__stats">
               <li v-for="stat in section.stats" :key="stat.label" class="case__stat">
                 <span class="case__stat-value">
@@ -533,6 +548,71 @@ onUnmounted(() => {
   color: var(--blue-500);
 }
 
+.case__compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 8px 0;
+}
+
+.case__compare-col {
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.case__compare-col--after {
+  background: var(--blue-900);
+  border-color: transparent;
+}
+
+.case__compare-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.case__compare-col--after .case__compare-title {
+  color: var(--gold-soft);
+}
+
+.case__compare-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.case__compare-col li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.case__compare-col li::before {
+  content: '✕';
+  position: absolute;
+  left: 0;
+  font-size: 11px;
+  top: 0.2em;
+  color: var(--ink-faint);
+}
+
+.case__compare-col--after li {
+  color: #eaf1f7;
+}
+
+.case__compare-col--after li::before {
+  content: '✓';
+  color: var(--gold-soft);
+}
+
 .case__stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -631,6 +711,10 @@ onUnmounted(() => {
 
   .case__stats {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .case__compare {
+    grid-template-columns: 1fr;
   }
 }
 </style>
