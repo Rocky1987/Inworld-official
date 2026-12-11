@@ -1,18 +1,32 @@
 <script setup lang="ts">
-import { getArticleBySlug } from '~/data/articles'
+import { articlePath, getArticleBySlug } from '~/data/articles'
+
+// 同一個頁面同時服務技術專欄（/articles/:slug）與數位轉型小學堂（/academy/:slug）
+definePageMeta({
+  alias: ['/academy/:slug']
+})
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 const article = computed(() => getArticleBySlug(slug.value))
+const isAcademy = computed(() => article.value?.category === 'academy')
+const column = computed(() =>
+  isAcademy.value
+    ? { name: '數位轉型小學堂', path: '/academy' }
+    : { name: '技術專欄', path: '/articles' }
+)
 
 if (!article.value) {
-  await navigateTo('/articles')
+  await navigateTo(route.path.startsWith('/academy') ? '/academy' : '/articles')
+} else if (route.path !== articlePath(article.value)) {
+  // 文章只保留一個正式網址，從另一個欄目路徑進來時轉到正確位置
+  await navigateTo(articlePath(article.value), { redirectCode: 301, replace: true })
 }
 
 useSeo({
-  title: () => `${article.value?.title ?? '技術專欄'}｜尹渥資訊科技技術專欄`,
+  title: () => `${article.value?.title ?? column.value.name}｜尹渥資訊科技${column.value.name}`,
   description: () => article.value?.excerpt ?? '尹渥資訊科技技術專欄，分享全端開發、AI 整合、邊緣物聯網與地理資訊系統架構的產業快訊與實務筆記。',
-  path: () => `/articles/${slug.value}`,
+  path: () => (article.value ? articlePath(article.value) : column.value.path),
   type: 'article'
 })
 
@@ -48,9 +62,9 @@ onUnmounted(() => {
 <template>
   <section v-if="article" class="article">
     <div class="container">
-      <NuxtLink to="/articles" class="article__back">
+      <NuxtLink :to="column.path" class="article__back">
         <svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        回技術專欄
+        回{{ column.name }}
       </NuxtLink>
 
       <div class="article__head" v-reveal>
@@ -121,6 +135,20 @@ onUnmounted(() => {
               </ul>
             </div>
           </article>
+
+          <div v-if="isAcademy" class="article__consult">
+            <p class="article__consult-title">想知道你的流程適不適合電子化？</p>
+            <p class="article__consult-desc">
+              諮詢免費。告訴我們現在怎麼做、哪裡最花時間，我們會評估可行的做法、大致費用與時程。
+            </p>
+            <div class="article__cta">
+              <a class="btn btn--gold" href="/contact">
+                免費諮詢
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <NuxtLink class="btn article__consult-more" to="/academy">看更多小學堂文章</NuxtLink>
+            </div>
+          </div>
 
           <!-- <div class="article__cta">
             <a class="btn btn--primary" href="/#contact">
@@ -469,6 +497,44 @@ onUnmounted(() => {
   flex-wrap: wrap;
   gap: 14px;
   padding-top: clamp(28px, 4vw, 40px);
+}
+
+.article__consult {
+  margin-top: clamp(24px, 4vw, 40px);
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: var(--radius-md);
+  background: var(--blue-900);
+  color: #eaf1f7;
+}
+
+.article__consult-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 26px);
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.article__consult-desc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--blue-100);
+  margin: 0;
+}
+
+.article__consult .article__cta {
+  padding-top: 20px;
+}
+
+.article__consult-more {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.article__consult-more:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 @media (max-width: 900px) {

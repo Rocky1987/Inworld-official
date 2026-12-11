@@ -59,7 +59,7 @@ const steps = [
         </svg>
 
         <ul class="process__nodes">
-          <li v-for="step in steps" :key="step.phase" class="process__node" :style="{ '--dy': `${step.dy}px` }">
+          <li v-for="step in steps" :key="step.phase" class="process__node" :style="{ '--dy': step.dy }">
             <span class="process__dot" :class="{ 'is-active': step.active }"></span>
           </li>
         </ul>
@@ -126,8 +126,11 @@ const steps = [
 }
 
 .process__timeline {
+  /* 節點位置以 90 為基準的座標（對應波浪線 viewBox 高度）換算成實際高度 */
+  --tl-h: 90px;
+  --dot: 30px;
   position: relative;
-  height: 90px;
+  height: var(--tl-h);
   margin-bottom: 24px;
 }
 
@@ -162,12 +165,12 @@ const steps = [
 .process__node {
   display: flex;
   align-items: flex-start;
-  transform: translateY(calc(45px + var(--dy, 0px) - 15px));
+  transform: translateY(calc((45 + var(--dy, 0)) / 90 * var(--tl-h) - var(--dot) / 2));
 }
 
 .process__dot {
-  width: 30px;
-  height: 30px;
+  width: var(--dot);
+  height: var(--dot);
   border-radius: 50%;
   background: var(--panel);
   border: 2px solid var(--blue-500);
@@ -233,6 +236,66 @@ const steps = [
   .process__cols {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+}
+
+/* 桌機：依 .app-main 可視高度（cqh）與寬度（cqw）放大，讓區塊撐滿整個畫面 */
+@media (min-width: 769px) {
+  .process {
+    display: flex;
+    align-items: center;
+    padding: clamp(16px, 5cqh, 72px) 0;
+  }
+
+  .process > .container {
+    width: 100%;
+    /* 大螢幕時放寬內容寬度，減少左右留白 */
+    max-width: max(var(--container), min(84cqw, 1760px));
+  }
+
+  .process__head {
+    margin-bottom: clamp(20px, 8cqh, 110px);
+  }
+
+  .process__kicker {
+    font-size: clamp(11.5px, 1.6cqh, 15px);
+    margin-bottom: clamp(10px, 1.6cqh, 18px);
+  }
+
+  .process__title {
+    font-size: clamp(28px, min(6cqh, 3.6cqw), 58px);
+  }
+
+  .process__note {
+    font-size: clamp(14.5px, min(2.3cqh, 1.3cqw), 21px);
+  }
+
+  .process__timeline {
+    --tl-h: clamp(72px, 22cqh, 230px);
+    --dot: clamp(24px, 4.8cqh, 48px);
+    margin-bottom: clamp(16px, 4cqh, 48px);
+  }
+
+  .process__dot {
+    box-shadow: 0 0 0 clamp(5px, 1cqh, 10px) var(--bg);
+  }
+
+  .process__cols {
+    gap: clamp(20px, 2cqw, 40px);
+  }
+
+  .process__phase {
+    font-size: clamp(11px, 1.8cqh, 16px);
+    margin-bottom: clamp(8px, 1.6cqh, 18px);
+  }
+
+  .process__step-title {
+    font-size: clamp(19px, min(4.3cqh, 2cqw), 36px);
+    margin-bottom: clamp(8px, 1.6cqh, 18px);
+  }
+
+  .process__step-desc {
+    font-size: clamp(14px, min(2.65cqh, 1.3cqw), 21px);
   }
 }
 </style>

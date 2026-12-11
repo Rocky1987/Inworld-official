@@ -306,4 +306,83 @@ const faqs = [
     justify-content: center;
   }
 }
+
+/* 桌機：依 .app-main 可視高度（cqh）與寬度（cqw）放大，讓區塊撐滿整個畫面 */
+@media (min-width: 769px) {
+  .faq {
+    padding: clamp(16px, 5cqh, 72px) 0;
+  }
+
+  .faq > .container {
+    /* 大螢幕時放寬內容寬度，減少左右留白 */
+    max-width: max(var(--container), min(84cqw, 1760px));
+  }
+
+  .faq__head {
+    margin-bottom: clamp(12px, 3cqh, 40px);
+  }
+
+  .faq__kicker {
+    font-size: clamp(11.5px, 1.6cqh, 15px);
+    margin-bottom: clamp(10px, 1.6cqh, 18px);
+  }
+
+  .faq__title {
+    font-size: clamp(28px, min(6cqh, 3.6cqw), 58px);
+  }
+
+  .faq__q {
+    padding: clamp(9px, 1.9cqh, 24px) 4px;
+    font-size: clamp(16px, min(2.7cqh, 1.4cqw), 24px);
+  }
+
+  .faq__icon {
+    width: 1.3em;
+    height: 1.3em;
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    width: 0.5em;
+  }
+
+  .faq__a {
+    padding-right: 2.6em;
+    padding-bottom: clamp(12px, 2cqh, 24px);
+    font-size: clamp(14.5px, min(2.3cqh, 1.2cqw), 20px);
+  }
+
+  .faq__cta {
+    padding: clamp(24px, 5cqh, 60px) clamp(24px, 2.6cqw, 56px);
+  }
+
+  .faq__cta-kicker {
+    font-size: clamp(11.5px, 1.6cqh, 15px);
+    margin-bottom: clamp(10px, 2cqh, 22px);
+  }
+
+  .faq__cta-title {
+    font-size: clamp(24px, min(4.8cqh, 2.4cqw), 44px);
+    margin-bottom: clamp(10px, 2cqh, 22px);
+  }
+
+  .faq__cta-desc {
+    font-size: clamp(15px, min(2.3cqh, 1.2cqw), 20px);
+    margin-bottom: clamp(14px, 3cqh, 32px);
+  }
+
+  .faq__cta-points {
+    gap: clamp(8px, 1.4cqh, 16px);
+    margin-bottom: clamp(18px, 4cqh, 40px);
+  }
+
+  .faq__cta-points li {
+    font-size: clamp(14px, min(2.1cqh, 1.1cqw), 19px);
+  }
+
+  .faq__cta-actions .btn {
+    font-size: clamp(14.5px, 2cqh, 18px);
+    padding: 0.85em 1.6em;
+  }
+}
 </style>

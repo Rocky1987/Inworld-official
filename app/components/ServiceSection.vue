@@ -219,4 +219,66 @@ const services = [
     grid-template-columns: 1fr;
   }
 }
+
+/* 桌機：依 .app-main 可視高度（cqh）與寬度（cqw）放大，讓區塊撐滿整個畫面 */
+@media (min-width: 769px) {
+  .service {
+    align-items: stretch;
+    padding: clamp(16px, 5cqh, 72px) 0;
+  }
+
+  .service > .container {
+    display: flex;
+    flex-direction: column;
+    /* 大螢幕時放寬內容寬度，減少左右留白 */
+    max-width: max(var(--container), min(84cqw, 1760px));
+  }
+
+  .service__head {
+    margin-bottom: clamp(12px, 3cqh, 44px);
+  }
+
+  .service__kicker {
+    font-size: clamp(11.5px, 1.6cqh, 15px);
+    margin-bottom: clamp(10px, 1.6cqh, 18px);
+  }
+
+  .service__title {
+    font-size: clamp(28px, min(6cqh, 3.6cqw), 58px);
+  }
+
+  .service__grid {
+    flex: 1 1 auto;
+    grid-auto-rows: 1fr;
+    gap: clamp(12px, 2.4cqh, 32px);
+    margin-bottom: 0;
+  }
+
+  .service__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(16px, 3.6cqh, 48px) clamp(22px, 2.4cqw, 48px);
+  }
+
+  .service__icon {
+    width: clamp(36px, 7.4cqh, 76px);
+    height: clamp(36px, 7.4cqh, 76px);
+    margin-bottom: clamp(10px, 2.2cqh, 26px);
+  }
+
+  .service__icon svg {
+    width: 50%;
+    height: 50%;
+  }
+
+  .service__card-title {
+    font-size: clamp(17px, min(3.7cqh, 1.8cqw), 32px);
+    margin-bottom: clamp(6px, 1.2cqh, 14px);
+  }
+
+  .service__card-desc {
+    font-size: clamp(14px, min(2.55cqh, 1.25cqw), 21px);
+  }
+}
 </style>

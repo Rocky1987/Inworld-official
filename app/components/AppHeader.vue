@@ -23,6 +23,10 @@ const navItems: NavItem[] = [
     href: '/#about'
   },
   {
+    label: '數位轉型小學堂',
+    href: '/academy'
+  },
+  {
     label: '應用實例',
     href: '/#cases',
     children: [

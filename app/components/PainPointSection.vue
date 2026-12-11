@@ -164,4 +164,65 @@ const pains = [
     grid-template-columns: 1fr;
   }
 }
+
+/* 桌機：依 .app-main 可視高度（cqh）與寬度（cqw）放大，讓區塊撐滿整個畫面 */
+@media (min-width: 769px) {
+  .pain {
+    align-items: stretch;
+    padding: clamp(16px, 5cqh, 72px) 0;
+  }
+
+  .pain > .container {
+    display: flex;
+    flex-direction: column;
+    /* 大螢幕時放寬內容寬度，減少左右留白 */
+    max-width: max(var(--container), min(84cqw, 1760px));
+  }
+
+  .pain__head {
+    margin-bottom: clamp(12px, 3cqh, 44px);
+  }
+
+  .pain__kicker {
+    font-size: clamp(11.5px, 1.6cqh, 15px);
+    margin-bottom: clamp(10px, 1.6cqh, 18px);
+  }
+
+  .pain__title {
+    font-size: clamp(28px, min(6cqh, 3.6cqw), 58px);
+  }
+
+  .pain__grid {
+    flex: 1 1 auto;
+    grid-auto-rows: 1fr;
+    gap: clamp(12px, 2.4cqh, 32px);
+  }
+
+  .pain__card {
+    gap: clamp(8px, 2cqh, 24px);
+    padding: clamp(16px, 4cqh, 52px) clamp(24px, 2.8cqw, 56px);
+  }
+
+  .pain__problem {
+    font-size: clamp(16px, min(3.2cqh, 1.75cqw), 30px);
+  }
+
+  .pain__solution {
+    font-size: clamp(14px, min(2.3cqh, 1.3cqw), 21px);
+  }
+
+  .pain__tag {
+    font-size: clamp(12px, 1.7cqh, 15px);
+    padding: 0.15em 0.9em;
+  }
+
+  .pain__link {
+    font-size: clamp(13.5px, 1.9cqh, 18px);
+  }
+
+  .pain__link svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+}
 </style>
