@@ -72,22 +72,21 @@ useParallaxTilt({
         </span>
 
         <h1 v-reveal>
-          以嚴謹系統架構，
-          築造
-          <span class="accent">穩健高效</span><br />
-          的數位基石。
+          把重複的工作<br />
+          交給系統，<br />
+          讓團隊<span class="accent">少出錯</span>。
         </h1>
 
         <p class="hero__desc" v-reveal>
-          專注於現代全端軟體研發、邊緣 AI 與空間資訊整合。以高可靠度架構，協助完成智慧化升級。
+          從紙本表單電子化、老系統翻新，到工程進度與圖資管理，幫企業與機關少重工、少加班。
         </p>
 
         <div class="hero__ctas" v-reveal>
-          <a class="btn btn--primary" href="#capabilities">
-            檢視系統能力
+          <a class="btn btn--primary" href="/contact">
+            免費諮詢
             <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn btn--ghost" href="#cases">瀏覽專案案例</a>
+          <a class="btn btn--ghost" href="/#services">看服務項目</a>
         </div>
 
         <div class="hero__scroll" v-reveal>

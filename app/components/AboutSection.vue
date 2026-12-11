@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const stats = [
   { value: '2016', label: '成立年份', color: 'blue' },
-  { value: '25 人', label: '團隊規模', color: 'gold' },
-  { value: '120+', label: '累計交付專案', color: 'blue' }
+  { value: '3 人', label: '團隊規模', color: 'gold' },
+  { value: '100%', label: '專責交付', color: 'blue-500' }
 ]
 </script>
 
@@ -20,12 +20,13 @@ const stats = [
       </span>
 
       <h1 class="about__title">
-        一支不外包核心的<br />
-        小型工程團隊
+        現代架構與AI共舞，
+        驅動高品質系統落地
       </h1>
 
       <p class="about__desc">
-        成立於台北，由長期投入圖資與系統整合的工程師組成。規模不大，但每個專案都由主責工程師從頭跟到尾，不轉手、不換人。我們更在意交接文件、程式可讀性，以及三年後還跑得動這件事。
+        深耕全端技術與複雜場域管理系統，我們融合現代前後端分離架構、空間數據治理與新世代 AI 研發工作流，打造高效、敏捷的數位解決方案。
+        我們深知系統成功的關鍵在於理解真實業務與團隊透明協同。團隊以工程師思維為核心，確保每一行程式碼、每一份技術規格都經得起長期維運的考驗。
       </p>
 
       <ul class="about__stats">
@@ -142,8 +143,55 @@ const stats = [
   color: var(--gold);
 }
 
+.about__stat-value.is-blue-500 {
+  color: var(--blue-500);
+}
+
 .about__stat-label {
   font-size: 13px;
   color: var(--ink-faint);
+}
+
+/* 桌機：依 .app-main 可視高度（cqh）與寬度（cqw）放大，讓區塊撐滿整個畫面 */
+@media (min-width: 769px) {
+  .about {
+    padding: clamp(24px, 8cqh, 120px) 0;
+  }
+
+  .about__content {
+    /* 大螢幕時放寬內容寬度，減少左右留白 */
+    max-width: max(var(--container), min(84cqw, 1760px));
+  }
+
+  .about__kicker {
+    font-size: clamp(11.5px, 1.6cqh, 15px);
+    margin-bottom: clamp(14px, 3.4cqh, 36px);
+  }
+
+  .about__title {
+    font-size: clamp(30px, min(7cqh, 4cqw), 68px);
+    margin-bottom: clamp(16px, 3.6cqh, 40px);
+  }
+
+  .about__desc {
+    font-size: clamp(16px, min(2.6cqh, 1.4cqw), 23px);
+    margin-bottom: clamp(24px, 6cqh, 64px);
+  }
+
+  .about__stats {
+    gap: clamp(28px, 5cqw, 96px);
+  }
+
+  .about__stats li {
+    gap: clamp(6px, 1.2cqh, 14px);
+  }
+
+  .about__stat-value {
+    font-size: clamp(26px, min(6.4cqh, 3.4cqw), 60px);
+  }
+
+  .about__stat-label {
+    font-size: clamp(13px, 1.9cqh, 18px);
+  }
 }
 </style>

@@ -1,13 +1,22 @@
 <script setup lang="ts">
-import { getCaseBySlug } from '~/data/caseStudies'
+import { caseStudies, getCaseBySlug } from '~/data/caseStudies'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 const caseItem = computed(() => getCaseBySlug(slug.value))
+const otherCase = computed(() => caseStudies.find((item) => item.slug !== slug.value))
 
 if (!caseItem.value) {
   await navigateTo('/')
 }
+
+useSeo({
+  title: () => `${caseItem.value?.title ?? '應用實例'}｜尹渥資訊科技應用實例`,
+  description: () => caseItem.value?.summary ?? '尹渥資訊科技應用實例，展示地理資訊系統與工程管理資訊系統的實務架構與導入成效。',
+  path: () => `/cases/${slug.value}`,
+  image: () => caseItem.value?.image,
+  type: 'article'
+})
 
 const activeId = ref(caseItem.value?.sections[0]?.id ?? '')
 let observer: IntersectionObserver | null = null
@@ -84,9 +93,9 @@ onUnmounted(() => {
           </nav>
 
           <div class="case__promo">
-            <p class="case__promo-title">想要這套系統？</p>
+            <p class="case__promo-title">有類似的需求？</p>
             <p class="case__promo-desc">諮詢免費，依工時報價。</p>
-            <a class="case__promo-link" href="/#contact">
+            <a class="case__promo-link" href="/contact">
               聯絡我們
               <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -121,6 +130,21 @@ onUnmounted(() => {
               </ul>
             </div>
 
+            <div v-if="section.compare" class="case__compare">
+              <div class="case__compare-col case__compare-col--before">
+                <p class="case__compare-title">{{ section.compare.beforeTitle }}</p>
+                <ul>
+                  <li v-for="item in section.compare.before" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+              <div class="case__compare-col case__compare-col--after">
+                <p class="case__compare-title">{{ section.compare.afterTitle }}</p>
+                <ul>
+                  <li v-for="item in section.compare.after" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+            </div>
+
             <ul v-if="section.stats" class="case__stats">
               <li v-for="stat in section.stats" :key="stat.label" class="case__stat">
                 <span class="case__stat-value">
@@ -132,11 +156,13 @@ onUnmounted(() => {
           </article>
 
           <div class="case__cta">
-            <a class="btn btn--primary" href="/#contact">
-              需求諮詢
+            <a class="btn btn--primary" href="/contact">
+              免費諮詢
               <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <NuxtLink class="btn btn--ghost" to="/">查看其他應用實例</NuxtLink>
+            <NuxtLink v-if="otherCase" class="btn btn--ghost" :to="`/cases/${otherCase.slug}`">
+              看另一個實例：{{ otherCase.title }}
+            </NuxtLink>
           </div>
         </div>
       </div>
@@ -522,6 +548,71 @@ onUnmounted(() => {
   color: var(--blue-500);
 }
 
+.case__compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 8px 0;
+}
+
+.case__compare-col {
+  padding: 22px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.case__compare-col--after {
+  background: var(--blue-900);
+  border-color: transparent;
+}
+
+.case__compare-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.case__compare-col--after .case__compare-title {
+  color: var(--gold-soft);
+}
+
+.case__compare-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.case__compare-col li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.case__compare-col li::before {
+  content: '✕';
+  position: absolute;
+  left: 0;
+  font-size: 11px;
+  top: 0.2em;
+  color: var(--ink-faint);
+}
+
+.case__compare-col--after li {
+  color: #eaf1f7;
+}
+
+.case__compare-col--after li::before {
+  content: '✓';
+  color: var(--gold-soft);
+}
+
 .case__stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -620,6 +711,10 @@ onUnmounted(() => {
 
   .case__stats {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .case__compare {
+    grid-template-columns: 1fr;
   }
 }
 </style>
