@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { getCaseBySlug } from '~/data/caseStudies'
+import { caseStudies, getCaseBySlug } from '~/data/caseStudies'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 const caseItem = computed(() => getCaseBySlug(slug.value))
+const otherCase = computed(() => caseStudies.find((item) => item.slug !== slug.value))
 
 if (!caseItem.value) {
   await navigateTo('/')
@@ -91,14 +92,14 @@ onUnmounted(() => {
             </ul>
           </nav>
 
-          <!-- <div class="case__promo">
-            <p class="case__promo-title">想要這套系統？</p>
+          <div class="case__promo">
+            <p class="case__promo-title">有類似的需求？</p>
             <p class="case__promo-desc">諮詢免費，依工時報價。</p>
-            <a class="case__promo-link" href="/#contact">
+            <a class="case__promo-link" href="/contact">
               聯絡我們
               <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-          </div> -->
+          </div>
         </aside>
 
         <div class="case__content">
@@ -139,13 +140,15 @@ onUnmounted(() => {
             </ul>
           </article>
 
-          <!-- <div class="case__cta">
-            <a class="btn btn--primary" href="/#contact">
-              需求諮詢
+          <div class="case__cta">
+            <a class="btn btn--primary" href="/contact">
+              免費諮詢
               <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <NuxtLink class="btn btn--ghost" to="/">查看其他應用實例</NuxtLink>
-          </div> -->
+            <NuxtLink v-if="otherCase" class="btn btn--ghost" :to="`/cases/${otherCase.slug}`">
+              看另一個實例：{{ otherCase.title }}
+            </NuxtLink>
+          </div>
         </div>
       </div>
     </div>

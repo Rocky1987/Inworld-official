@@ -12,4 +12,5 @@ useSeo({
   <AboutSection id="about" />
   <ServiceSection id="services" />
   <ProcessSection id="process" />
+  <FaqSection id="faq" />
 </template>
