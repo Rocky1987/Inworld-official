@@ -1,11 +1,11 @@
-import { articles } from '../../app/data/articles'
+import { articlePath, articles } from '../../app/data/articles'
 import { caseStudies } from '../../app/data/caseStudies'
 
 const SITE_URL = 'https://official.inworld.tw'
 
 export default defineEventHandler((event) => {
-  const staticPaths = ['/', '/contact', '/line', '/articles']
-  const articlePaths = articles.map((item) => `/articles/${item.slug}`)
+  const staticPaths = ['/', '/contact', '/line', '/articles', '/academy']
+  const articlePaths = articles.map(articlePath)
   const casePaths = caseStudies.map((item) => `/cases/${item.slug}`)
 
   const urls = [...staticPaths, ...articlePaths, ...casePaths]

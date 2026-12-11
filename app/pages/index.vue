@@ -9,7 +9,10 @@ useSeo({
 
 <template>
   <HeroSection id="top" />
+  <AcademySection id="academy" />
+  <PainPointSection id="pain" />
   <AboutSection id="about" />
   <ServiceSection id="services" />
   <ProcessSection id="process" />
+  <FaqSection id="faq" />
 </template>
